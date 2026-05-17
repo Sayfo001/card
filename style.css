@@ -1,0 +1,109 @@
+/* تصفير الهوامش الافتراضية وتحديد نوع الخط لكل العناصر */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box; /* تظبط أبعاد العناصر تلقائيًا بدون مشاكل */
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    transition: background 0.4s ease, color 0.4s ease, box-shadow 0.4s ease; /* أنيميشن ناعم للتبديل */
+}
+
+/* الوضع الافتراضي للفولدر (الوضع الفاتح - Light Mode) */
+body {
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    background: linear-gradient(135deg, #f1f5f9, #e2e8f0, #cbd5e1);
+    overflow: hidden;
+}
+
+/* تصميم البطاقة الزجاجية (Glassmorphism) */
+.card {
+    background: rgba(255, 255, 255, 0.4); /* خلفية بيضاء شفافة */
+    backdrop-filter: blur(12px); /* تأثير ضبابي للزجاج خلف البطاقة */
+    -webkit-backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 255, 255, 0.6); /* حواف زجاجية مضيئة */
+    border-radius: 20px;
+    padding: 30px;
+    width: 320px;
+    text-align: center;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.08); /* ظل ناعم للبطاقة */
+    color: #1e293b; /* لون الخط الداكن */
+}
+
+/* تنسيق الصورة الرمزية وتحديد حجمها المظبوط */
+.card figure img {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%; /* تجعل الصورة دائرية */
+    object-fit: cover; /* تحافظ على أبعاد الصورة بدون مط */
+    border: 3px solid rgba(255, 255, 255, 0.8);
+    margin-bottom: 12px;
+}
+
+/* تنسيق الاسم */
+.card figcaption {
+    font-size: 22px;
+    font-weight: 600;
+    margin-bottom: 15px;
+}
+
+/* تنسيق الفاصل والوصف */
+.description {
+    border-top: 1px solid rgba(0, 0, 0, 0.08);
+    padding-top: 15px;
+    margin-bottom: 20px;
+}
+
+/* تنسيق الزرار (طابق الألوان الأساسية مع الأزرق العصري) */
+#toggleMode {
+    background: #2563eb;
+    color: #ffffff;
+    border: none;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 500;
+    border-radius: 8px;
+    cursor: pointer;
+    box-shadow: 0 4px 6px rgba(37, 99, 235, 0.15);
+    transition: background 0.2s, transform 0.1s;
+    margin-top: 10px;
+}
+
+#toggleMode:hover {
+    background: #1d4ed8;
+}
+
+#toggleMode:active {
+    transform: scale(0.95); /* تأثير ضغطة خفيفة عند النقر للزرار */
+}
+
+/* ======================================================= */
+/* ستايل الوضع الداكن المتوافق مع كلاس (.dark) الخاص بالدكتور */
+/* ======================================================= */
+
+body.dark {
+    background: linear-gradient(135deg, #0f172a, #1e1b4b, #2e1042);
+}
+
+body.dark .card {
+    background: rgba(255, 255, 255, 0.08); /* زجاج داكن وشفاف */
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    color: #ffffff; /* قلب الخطوط للأبيض */
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+}
+
+body.dark .card figure img {
+    border-color: rgba(255, 255, 255, 0.2);
+}
+
+body.dark .description {
+    border-top-color: rgba(255, 255, 255, 0.15);
+}
+
+/* قلب ألوان الزرار في الوضع الداكن ليصبح أبيض بخط داكن */
+body.dark #toggleMode {
+    background: #ffffff;
+    color: #0f172a;
+    box-shadow: 0 4px 6px rgba(255, 255, 255, 0.1);
+}
